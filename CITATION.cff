@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Canonical Patch Codex (CPC)"
+type: dataset
+authors:
+  - name: "Canonical Patch Codex contributors"
+version: 0.1.0
+date-released: 2026-12-10
+repository-code: "https://github.com/<your-username>/patch-codex"
+license: CC-BY-4.0
+keywords:
+  - mobile-legends
+  - mlbb
+  - knowledge-base
+  - ai-agents
+  - game-data
