@@ -1,10 +1,13 @@
 # Changelog
 
-All notable changes to agentkit. Dates are UTC.
+All notable changes to TESSERA. Dates are UTC.
 
 ## [Unreleased]
 
 Batch 2 of the audit fixes (in progress; H1.3–H1.6 done, H1.7 open).
+
+### Changed
+- Branding: the project is TESSERA, not agentkit. Renamed everywhere the zip had introduced `agentkit`: README title, CHANGELOG header, LICENSE copyright (back to kiisafezone), package and CLI command `agentkit` → `tessera` (`pyproject.toml`, `orchestrator/cli.py`), module names (`tessera_enforce`, `tessera_skill_*`), and `tessera-core` in `core-rs/README.md`. No behaviour change.
 
 ### Added
 - H1.6: re-validate output on consumption. Before a step uses another step's output, the runner validates that output against the producing step's `output_schema`; tampering on disk now fails the consuming step with `output_invalid` instead of a confusing `skill_error` downstream.
@@ -14,7 +17,7 @@ Batch 2 of the audit fixes (in progress; H1.3–H1.6 done, H1.7 open).
 - H1.3: 4 new tests (52 total): writer retry uses critic feedback, retry envelope lists review as input, writer prompt lists banned phrases, critic lists each banned phrase separately.
 - H1.4: durable writes. `atomic_write` uses a unique temp name (pid + random hex), fsyncs the file, renames, then fsyncs the directory; `append_jsonl` also fsyncs the `logs/` directory. One writer per run via `runs/<id>/.lock` (stale after 1 hour, replaced with a stderr note). `status` lists orphan `.tmp` files under `orphans` (optional in `schemas/manifest.json`). A trailing partial line in `logs/runs.jsonl` is repaired on the next terminal run.
 - H1.4: 6 new tests (58 total): lock released after run, second resume while locked refused with no envelope written, stale lock replaced, status lists orphan temps, atomic write leaves no temp files, partial log line repaired.
-- H1.5: eval runner. `orchestrator/evals.py:run_eval()` runs each case, compares `status` to `expect.status` and the review `score` to `expect.min_score`, returns `{"eval": id, "passed": bool, "cases": [...]}`. CLI: `agentkit eval <eval_id>`, exit 0 on pass, 1 on fail. Eval runs get a unique run id per invocation so the eval is repeatable. CI: `.github/workflows/ci.yml` runs validate, pytest, eval, and the README Quickstart verbatim.
+- H1.5: eval runner. `orchestrator/evals.py:run_eval()` runs each case, compares `status` to `expect.status` and the review `score` to `expect.min_score`, returns `{"eval": id, "passed": bool, "cases": [...]}`. CLI: `tessera eval <eval_id>`, exit 0 on pass, 1 on fail. Eval runs get a unique run id per invocation so the eval is repeatable. CI: `.github/workflows/ci.yml` runs validate, pytest, eval, and the README Quickstart verbatim.
 - H1.5: 8 new tests (66 total): 3 missing validation tests (playbook input must be an earlier step, skill missing skill.py, schema-set hash changes) and 5 eval tests (pass, wrong expectation fails, min_score, unknown eval, CLI exit codes). README test count and status table updated to match `pytest --collect-only -q`.
 
 ## [0.1.1] - 2026-12-11

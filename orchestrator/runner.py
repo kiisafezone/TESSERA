@@ -190,7 +190,7 @@ class Runner:
     # ---------- loading and pins ----------
 
     def _enforce(self):
-        return load_module(self.root / "guardrails" / "enforce.py", "agentkit_enforce")
+        return load_module(self.root / "guardrails" / "enforce.py", "tessera_enforce")
 
     def _load(self, run_id: str):
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", run_id):
