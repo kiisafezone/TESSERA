@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "max_steps", "max_visits_per_step"],
+  "properties": {
+    "id": {"const": "limits"},
+    "max_steps": {"type": "integer", "minimum": 1},
+    "max_visits_per_step": {"type": "integer", "minimum": 1}
+  }
+}
