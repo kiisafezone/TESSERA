@@ -2,22 +2,130 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "additionalProperties": false,
-  "required": ["derived", "generated_at", "run_id", "playbook", "playbook_sha256", "status", "visits", "total_attempts", "latest", "history", "approvals", "corrupt"],
+  "required": [
+    "derived",
+    "generated_at",
+    "run_id",
+    "playbook",
+    "playbook_sha256",
+    "status",
+    "visits",
+    "total_attempts",
+    "latest",
+    "history",
+    "approvals",
+    "corrupt",
+    "pins"
+  ],
   "properties": {
-    "derived": {"const": true},
-    "generated_at": {"type": "string"},
-    "run_id": {"type": "string"},
-    "playbook": {"type": "string"},
-    "playbook_sha256": {"type": "string"},
-    "status": {"enum": ["running", "waiting_approval", "done", "failed", "denied"]},
-    "next_step": {"type": ["string", "null"]},
-    "waiting_on": {"type": ["string", "null"]},
-    "reason": {"type": ["string", "null"]},
-    "visits": {"type": "object", "additionalProperties": {"type": "integer"}},
-    "total_attempts": {"type": "integer"},
-    "latest": {"type": "object", "additionalProperties": {"type": "string"}},
-    "history": {"type": "array", "items": {"type": "object"}},
-    "approvals": {"type": "array", "items": {"type": "object"}},
-    "corrupt": {"type": "array", "items": {"type": "string"}}
+    "derived": {
+      "const": true
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "playbook": {
+      "type": "string"
+    },
+    "playbook_sha256": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "running",
+        "waiting_approval",
+        "done",
+        "failed",
+        "denied"
+      ]
+    },
+    "next_step": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "waiting_on": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "visits": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "total_attempts": {
+      "type": "integer"
+    },
+    "latest": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "corrupt": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "orphans": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pins": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skills_sha256",
+        "prompts_sha256",
+        "kb_sha256",
+        "enforce_sha256"
+      ],
+      "properties": {
+        "skills_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prompts_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "kb_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "enforce_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
   }
 }

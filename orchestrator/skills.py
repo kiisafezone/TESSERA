@@ -17,6 +17,11 @@ class Context:
     run_inputs: dict
     inputs: dict
     provider: Provider
+    # Retry feedback, carried by the runner, not by the playbook.
+    # Set only when this step is being retried after a failed review:
+    # {"issues": [...], "source": "<step>.<n>.json"}.
+    # The playbook stays linear; feedback is context, not an input step.
+    feedback: dict | None = None
 
     def prompt(self, name: str) -> str:
         return read_markdown(self.root / "prompts" / f"{name}.md")[1]

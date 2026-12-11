@@ -6,6 +6,7 @@ import json
 import sys
 
 from . import validate
+from .evals import run_eval
 from .runner import RunError, Runner
 
 
@@ -43,6 +44,9 @@ def main(argv=None) -> int:
     fire = sub.add_parser("fire", help="fire a manual trigger")
     fire.add_argument("trigger_id")
 
+    eval_cmd = sub.add_parser("eval", help="run an eval file and compare each case to its expectation")
+    eval_cmd.add_argument("eval_id")
+
     args = parser.parse_args(argv)
     runner = Runner(args.root)
     try:
@@ -64,9 +68,13 @@ def main(argv=None) -> int:
             if trigger["type"] != "manual":
                 raise RunError("v0.1 can only fire manual triggers from the CLI")
             _print(runner.start(trigger["playbook"], trigger.get("inputs", {})))
+        elif args.cmd == "eval":
+            result = run_eval(args.root, args.eval_id)
+            _print(result)
+            return 0 if result["passed"] else 1
         return 0
     except validate.ValidationFailure as exc:
         _print({"ok": False, "errors": exc.errors})
-    except (RunError, FileNotFoundError, ValueError, PermissionError) as exc:
+    except (RunError, OSError, ValueError, KeyError) as exc:
         print(json.dumps({"ok": False, "error": f"{type(exc).__name__}: {exc}"}), file=sys.stderr)
     return 1
