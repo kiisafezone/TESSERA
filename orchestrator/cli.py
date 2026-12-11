@@ -15,7 +15,7 @@ def _print(data) -> None:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(prog="agentkit", description="File-first agent orchestrator.")
+    parser = argparse.ArgumentParser(prog="tessera", description="File-first agent orchestrator.")
     parser.add_argument("--root", default=".", help="project root (default: current folder)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 

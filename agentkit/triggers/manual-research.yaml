@@ -1,5 +1,0 @@
-id: manual-research
-type: manual
-playbook: research-report
-inputs:
-  topic: atomic writes

@@ -1,8 +1,0 @@
-id: research-report
-playbook: research-report
-cases:
-  - id: atomic-writes
-    inputs:
-      topic: atomic writes
-    expect:
-      status: waiting_approval

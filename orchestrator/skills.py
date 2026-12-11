@@ -31,7 +31,7 @@ class Context:
 
 
 def load_skill(root, name: str):
-    module = load_module(Path(root) / "skills" / name / "skill.py", f"agentkit_skill_{name}")
+    module = load_module(Path(root) / "skills" / name / "skill.py", f"tessera_skill_{name}")
     if not callable(getattr(module, "run", None)):
         raise ImportError(f"skill {name!r} has no run(ctx)")
     return module

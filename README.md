@@ -1,4 +1,4 @@
-# agentkit
+# TESSERA
 
 A file-first framework for building AI agents you can read, diff, test, and trust.
 
@@ -40,7 +40,7 @@ by implementing one method: `complete(system, prompt) -> str` (see `orchestrator
 | Knowledge base with citable facts | working (`kb/`, keyword match) |
 | Triggers | validated; only `manual` can be fired (`fire`) |
 | Critique loop | working as the `critic` skill + `may_redirect_to`; the writer gets the critic's issues on retry |
-| Evals runner | working (`agentkit eval <id>`, compares status and min_score) |
+| Evals runner | working (`tessera eval <id>`, compares status and min_score) |
 | Durable writes + per-run lock | working: unique temp names, directory fsync, one writer per run, orphan `.tmp` reporting |
 | Logs (append only) | working; a trailing partial line is repaired on the next terminal run |
 
