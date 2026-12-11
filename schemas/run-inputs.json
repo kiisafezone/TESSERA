@@ -2,22 +2,83 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "additionalProperties": false,
-  "required": ["run_id", "playbook", "playbook_sha256", "schema_set_sha256", "limits", "created_at", "inputs"],
+  "required": [
+    "run_id",
+    "playbook",
+    "playbook_sha256",
+    "schema_set_sha256",
+    "limits",
+    "created_at",
+    "inputs",
+    "pins"
+  ],
   "properties": {
-    "run_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
-    "playbook": {"type": "string"},
-    "playbook_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "schema_set_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "playbook": {
+      "type": "string"
+    },
+    "playbook_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "schema_set_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
     "limits": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["max_steps", "max_visits_per_step"],
+      "required": [
+        "max_steps",
+        "max_visits_per_step"
+      ],
       "properties": {
-        "max_steps": {"type": "integer", "minimum": 1},
-        "max_visits_per_step": {"type": "integer", "minimum": 1}
+        "max_steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_visits_per_step": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     },
-    "created_at": {"type": "string"},
-    "inputs": {"type": "object"}
+    "created_at": {
+      "type": "string"
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "pins": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skills_sha256",
+        "prompts_sha256",
+        "kb_sha256",
+        "enforce_sha256"
+      ],
+      "properties": {
+        "skills_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prompts_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "kb_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "enforce_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
   }
 }

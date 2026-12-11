@@ -1,14 +1,10 @@
-# TESSERA
+# agentkit
 
-An open-source, file-first system for engineering AI agents you can inspect, swap, version, test, and trust.
+A file-first framework for building AI agents you can read, diff, test, and trust.
 
-**Files are the source of truth. Code is the runner.** Prompts, skills, guardrails, memory, evals,
-playbooks, schemas, triggers, and the knowledge base are inspectable files—not hidden framework
-state. They can be swapped, versioned, validated, and tested independently. Every run leaves a
-folder of immutable artifacts that explains exactly what happened.
-
-Python leads orchestration. TypeScript powers the console. Rust is reserved for performance-critical
-hot paths. The runtime executes the files; it does not own their truth.
+**Files are truth. Code only runs files.** Prompts, skills, guardrails, playbooks, triggers, memory, and
+evals are plain files. Every one is validated against a schema before anything runs. Every run leaves a
+folder of immutable files that explains exactly what happened.
 
 Read [AGENTS.md](AGENTS.md) for the full map and rules.
 
@@ -23,36 +19,40 @@ python -m orchestrator approve demo review --decision approved --reviewer review
 python -m orchestrator resume demo      # status: done
 ls runs/demo                            # every attempt is a file
 cat logs/runs.jsonl                     # one line per finished run
-pytest                                  # 32 tests
+python -m orchestrator eval research-report   # passed: true
+pytest                                  # 68 tests
 ```
 
 The example uses an offline `EchoProvider`, so it runs anywhere, including Termux. Plug in a real model
 by implementing one method: `complete(system, prompt) -> str` (see `orchestrator/providers.py`).
 
-## What is implemented in v0.1
+## What is in v0.1
 
 | Component | Status |
 |-----------|--------|
 | System prompt, anti-slop list | working (`prompts/`) |
 | Skills (md + py) | working: `research`, `writer`, `critic` |
-| Guardrails in code | working: limits ceiling, approver allowlist, protected paths |
+| Guardrails in code | working: limits ceiling, approver checked at write and read, protected paths |
+| Run pinning | working: playbook, schemas, skills, prompts, kb, enforce are hashed per run |
 | Schemas as law, tree validation | working (Python reference implementation) |
 | Playbooks: linear, redirects, approval gates | working |
 | Run folders, envelopes, derived manifest, resume | working |
 | Knowledge base with citable facts | working (`kb/`, keyword match) |
 | Triggers | validated; only `manual` can be fired (`fire`) |
-| Critique loop | working as the `critic` skill + `may_redirect_to` |
-| Logs (append only) | working |
+| Critique loop | working as the `critic` skill + `may_redirect_to`; the writer gets the critic's issues on retry |
+| Evals runner | working (`agentkit eval <id>`, compares status and min_score) |
+| Durable writes + per-run lock | working: unique temp names, directory fsync, one writer per run, orphan `.tmp` reporting |
+| Logs (append only) | working; a trailing partial line is repaired on the next terminal run |
 
-## Roadmap (v0.2 and later)
+## Not yet (v0.2 and later)
 
-- Evals runner (the eval file format and schema exist; the scorer does not)
 - Real provider adapters (Anthropic, OpenAI, local)
 - `core-rs/`: Rust validator and search with the same contract as `orchestrator/validate.py`
 - `console/`: TypeScript UI that reads run folders and writes approval files
 - Cron, file-change, and webhook trigger listeners
 - Memory pruning, code sandbox, swarm, model router
-- Skill code is not pinned per run (playbook and schemas are)
+- Timeouts and output size limits (a hung skill call blocks its run)
+- Hash chain between envelopes (verify/replay depend on it)
 
 ## License
 

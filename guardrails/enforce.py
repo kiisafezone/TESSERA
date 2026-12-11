@@ -1,4 +1,8 @@
 """Guardrail enforcement. The orchestrator calls these; the yaml files hold the data."""
+from datetime import datetime, timedelta
+
+APPROVAL_MAX_AGE_HOURS = 24
+_FMT = "%Y-%m-%dT%H:%M:%SZ"
 
 
 def resolve_limits(ceiling: dict, declared: dict) -> dict:
@@ -14,3 +18,12 @@ def approver_allowed(global_allowed: list, step_allowed, reviewer: str) -> bool:
     if reviewer not in global_allowed:
         return False
     return step_allowed is None or reviewer in step_allowed
+
+
+def approval_fresh(decided_at: str, now: str) -> bool:
+    """An approval is valid for APPROVAL_MAX_AGE_HOURS. Five minutes of clock skew is tolerated.
+
+    Raises ValueError if either timestamp is malformed.
+    """
+    age = datetime.strptime(now, _FMT) - datetime.strptime(decided_at, _FMT)
+    return timedelta(minutes=-5) <= age <= timedelta(hours=APPROVAL_MAX_AGE_HOURS)
